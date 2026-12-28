@@ -72,6 +72,7 @@ Page statique sans dépendance (HTML, CSS, JavaScript), publiée avec GitHub Pag
 | `js/zip.js` | Lecture des archives `.zip` (sans bibliothèque externe) |
 | `js/store.js` | Mémorisation sur l'appareil (IndexedDB) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Application installable et hors connexion (PWA) |
+| `outils/make_icons.py` | Génère les icônes (rapière + sabre laser) |
 | `exemple/Demonstration.chore` | Projet d'exemple (noms fictifs) |
 | `tests/test_mobile.js` | Test automatique sur téléphone / tablette émulés (Playwright) |
 
