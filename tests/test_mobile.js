@@ -101,6 +101,25 @@ const check = (l, c) => { console.log((c ? 'OK    ' : 'ECHEC ') + l); if (!c) fa
   await fc3.setFiles(S + '/xss.chore');
   await page.waitForSelector('text=Phrases d\'armes');
   check('texte affiché tel quel (pas de code exécuté)', await page.locator('img[src=x]').count() === 0 && await page.isVisible('h2:has-text("<img")'));
+  // Retirer / tout effacer
+  page.on('dialog', d => d.accept());
+  await page.goto('http://localhost:8765/#accueil');
+  await page.waitForSelector('.list.recents li');
+  const n0 = await page.locator('.list.recents li').count();
+  await page.screenshot({ path: OUT + '/9_recents.png' });
+  await page.locator('.list.recents li').first().locator('.remove').click();
+  await page.waitForFunction(n => document.querySelectorAll('.list.recents li').length === n - 1 || (n === 1 && !document.querySelector('.list.recents')), n0);
+  check(`retirer : ${n0} → ${n0 - 1} fichier(s)`, true);
+  check('retirer le fichier en cours : plus de « Revenir à »', !(await page.isVisible('text=Revenir à')));
+  await page.click('text=Essayer avec un exemple'); await page.waitForSelector('text=Phrases d\'armes');
+  await page.goto('http://localhost:8765/#accueil'); await page.waitForSelector('text=Tout effacer');
+  await page.click('text=Tout effacer');
+  await page.waitForFunction(() => !document.querySelector('.list.recents'));
+  check('tout effacer : liste vide', !(await page.isVisible('text=Fichiers récents')));
+  await page.reload(); await page.waitForSelector('text=Lire une chorégraphie');
+  check('après rechargement : rien de mémorisé', !(await page.isVisible('text=Revenir à')) && !(await page.isVisible('text=Fichiers récents')));
+  const left = await page.evaluate(() => new Promise(r => { const q = indexedDB.open('visionneuse-chore'); q.onsuccess = () => { const t = q.result.transaction('fichiers').objectStore('fichiers').count(); t.onsuccess = () => r(t.result); }; }));
+  check('base de l\'appareil vide : ' + left, left === 0);
   // Tablette
   const tab = await browser.newContext({ ...devices['iPad (gen 7)'] });
   const tp = await tab.newPage();

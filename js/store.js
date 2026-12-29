@@ -45,3 +45,19 @@ export async function recents() {
   return all.sort((a, b) => b.date - a.date)
     .map(({ key, name, source, titre, pdf }) => ({ key, name, source, titre, pdf: !!pdf }));
 }
+
+/** Supprime une copie mémorisée (et l'oublie comme fichier en cours si c'était lui). */
+export async function remove(key) {
+  await safe(() => tx("readwrite", s => s.delete(key)));
+  try { if (JSON.parse(localStorage.getItem("vc.current")) === key) localStorage.removeItem("vc.current"); } catch { /* */ }
+}
+
+/** Supprime toutes les copies mémorisées sur l'appareil. */
+export async function clearAll() {
+  await safe(() => tx("readwrite", s => s.clear()));
+  try { localStorage.removeItem("vc.current"); localStorage.removeItem("vc.rolePos"); } catch { /* */ }
+}
+
+export function currentKey() {
+  try { return JSON.parse(localStorage.getItem("vc.current")); } catch { return null; }
+}

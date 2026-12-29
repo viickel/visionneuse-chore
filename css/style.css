@@ -173,3 +173,13 @@ a.btn { color: var(--text); }
   .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .actions-grid .card + .card { margin-top: 0; }
 }
+
+/* Fichiers récents : bouton « Retirer » */
+.list.recents li { display: flex; align-items: center; gap: .4rem; }
+.list.recents li > .grow { flex: 1; min-width: 0; }
+.list .remove {
+  width: auto; flex: none; min-height: 40px; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--muted); font-size: .85rem; font-weight: 600;
+}
+.btn.danger { color: #c0392b; border-color: #e3a29a; }
+:root[data-theme="dark"] .btn.danger { color: #ff8a7a; border-color: #7a3b33; }

@@ -154,11 +154,15 @@ async function viewHome() {
         `Revenir à « ${state.projet.titre || state.name} »`) : null,
       h("button", { class: "btn", onclick: loadExample }, "Essayer avec un exemple")),
     recents.length ? h("h2", { class: "section-title" }, "Fichiers récents") : null,
-    recents.length ? h("div", { class: "card" }, h("ul", { class: "list" }, recents.map(r =>
-      h("li", {}, h("button", { onclick: () => reopen(r.key) },
+    recents.length ? h("div", { class: "card" }, h("ul", { class: "list recents" }, recents.map(r =>
+      h("li", {}, h("button", { class: "grow", onclick: () => reopen(r.key) },
         h("span", { class: "grow" }, h("span", { class: "title" }, r.titre || r.name),
           h("span", { class: "muted small" }, r.source + (r.pdf ? " \u00b7 avec PDF" : ""))),
-        h("span", { class: "chev" }, "\u203a")))))) : null,
+        h("span", { class: "chev" }, "\u203a")),
+        h("button", { class: "remove", "aria-label": `Retirer « ${r.titre || r.name} » de l'appareil`,
+          onclick: () => removeRecent(r) }, "Retirer"))))) : null,
+    recents.length ? h("button", { class: "btn danger", style: "margin-top:.6rem", onclick: clearRecents },
+      "Tout effacer de cet appareil") : null,
     h("p", { class: "muted small pad" },
       "Astuce : ajoutez cette page à l'écran d'accueil (menu du navigateur, « Ajouter à l'écran d'accueil ») ",
       "pour l'utiliser comme une application, même sans connexion."),
@@ -170,6 +174,25 @@ async function loadExample() {
     if (!r.ok) throw new Error();
     await openFile("Demonstration.chore", await r.arrayBuffer());
   } catch { toast("Exemple indisponible hors connexion."); }
+}
+function forgetCurrent() {
+  setProject(null, "", null, "");
+  prefs.set("rolePos", null);
+}
+async function removeRecent(r) {
+  if (!confirm(`Retirer « ${r.titre || r.name} » de cet appareil ?\n\nLe fichier d'origine (e-mail, dossier...) n'est pas touché.`)) return;
+  const wasCurrent = store.currentKey() === r.key;
+  await store.remove(r.key);
+  if (wasCurrent) forgetCurrent();
+  toast("Fichier retiré de l'appareil.");
+  viewHome();
+}
+async function clearRecents() {
+  if (!confirm("Effacer de cet appareil toutes les chorégraphies mémorisées (et leurs PDF) ?\n\nLes fichiers d'origine ne sont pas touchés.")) return;
+  await store.clearAll();
+  forgetCurrent();
+  toast("Toutes les copies ont été effacées de l'appareil.");
+  viewHome();
 }
 async function reopen(key) {
   const rec = await store.get(key);

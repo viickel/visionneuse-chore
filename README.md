@@ -56,8 +56,20 @@ Par défaut, le thème suit celui du téléphone.
 - **Android (Chrome)** : menu ⋮ › *Ajouter à l'écran d'accueil* (ou *Installer l'application*).
 - **iPhone / iPad (Safari)** : bouton *Partager* › *Sur l'écran d'accueil*.
 
-Les derniers fichiers ouverts sont mémorisés sur l'appareil (liste **Fichiers récents**), pour les
-relire sans connexion.
+### Fichiers mémorisés sur l'appareil
+
+Chaque fichier ouvert est copié dans le stockage du navigateur de l'appareil (jamais sur internet),
+pour le relire sans connexion : liste **Fichiers récents** sur l'accueil (8 au maximum, les plus
+anciens sont retirés automatiquement). Rouvrir une nouvelle version du même fichier remplace l'ancienne copie.
+
+- **Retirer** (à droite d'un fichier récent) : supprime cette copie de l'appareil.
+- **Tout effacer de cet appareil** : supprime toutes les copies (et leurs PDF), par exemple sur un
+  téléphone partagé ou après une compétition.
+
+Le fichier d'origine (e-mail, messagerie, dossier...) n'est jamais touché. Les copies sont propres à
+chaque navigateur et à chaque appareil ; elles disparaissent aussi si l'on efface les données du site.
+Sur iPhone / iPad, ajoutez la visionneuse à l'écran d'accueil : Safari peut sinon effacer les données
+d'un site non ouvert depuis quelques jours.
 
 ## Pour les développeurs
 
