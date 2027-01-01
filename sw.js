@@ -1,5 +1,5 @@
 // Service worker : l'application fonctionne hors connexion une fois ouverte une première fois.
-const VERSION = "v1.0.2";  // à changer à chaque mise à jour
+const VERSION = "v1.0.3";  // à changer à chaque mise à jour
 const CACHE = "visionneuse-chore-" + VERSION;
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",

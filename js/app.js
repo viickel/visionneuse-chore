@@ -52,7 +52,7 @@ function applyPrefs() {
   else document.documentElement.dataset.theme = theme;
   document.documentElement.style.setProperty("--scale", prefs.get("scale", 1));
   const dark = theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#1b2027" : "#1f4e79";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#242527" : "#1f4e79";
 }
 $("#btn-theme").onclick = () => {
   const dark = document.documentElement.dataset.theme === "dark" ||
