@@ -30,7 +30,7 @@ export function parseChore(xmlText) {
     duree: text(root, "Duree"),
     dureeOpposition: text(root, "DureeOposition"),
     club: text(root, "NomDuClub"),
-    categorie: text(root, "Categorie"),
+    categorie: text(root, "Categorie") === "Kata" ? "Solo" : text(root, "Categorie"),   // ancien nom
     mouvementEnsemble: bool(root, "IsMouvementEnsemble"),
     combattants: children(child(root, "ListeCombattants"), "Combattant").map(c => ({
       id: int(c, "ID"), nom: text(c, "Nom"), prenom: text(c, "Prenom"),
