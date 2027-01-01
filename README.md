@@ -83,6 +83,7 @@ Page statique sans dépendance (HTML, CSS, JavaScript), publiée avec GitHub Pag
 | `js/chore.js` | Lecture du format `.chore` (XML de l'éditeur) |
 | `js/zip.js` | Lecture des archives `.zip` (sans bibliothèque externe) |
 | `js/store.js` | Mémorisation sur l'appareil (IndexedDB) |
+| `js/markdown.js` | Mise en forme du texte « Information » (Markdown), sans HTML interprété |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Application installable et hors connexion (PWA) |
 | `outils/make_icons.py` | Génère les icônes (rapière + sabre laser) |
 | `exemple/Demonstration.chore` | Projet d'exemple (noms fictifs) |

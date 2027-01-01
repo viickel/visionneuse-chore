@@ -5,6 +5,7 @@
 import { parseChore, isEmptyMove, textOn, fullName } from "./chore.js";
 import { readZip, sortArchive, baseName } from "./zip.js";
 import * as store from "./store.js";
+import { renderMarkdown } from "./markdown.js";
 
 const $ = sel => document.querySelector(sel);
 const view = $("#view");
@@ -214,7 +215,7 @@ function viewProjet() {
     h("div", { class: "card" },
       h("h2", {}, p.titre || "(sans titre)"),
       h("dl", { class: "meta" }, meta.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
-      p.intrigue ? h("div", {}, h("h3", { style: "margin-top:.8rem" }, "Intrigue"), h("p", { class: "intrigue" }, p.intrigue)) : null,
+      p.intrigue ? h("div", {}, h("h3", { style: "margin-top:.8rem" }, "Information"), renderMarkdown(p.intrigue)) : null,
       state.lexique ? h("p", { class: "muted small" }, `Lexique joint à l'archive : ${state.lexique}`) : null),
     h("div", { class: "stack", style: "margin-top:.75rem" },
       h("button", { class: "btn primary", onclick: () => { location.hash = "#role"; } }, "Mode « Mon rôle » (répétition)"),

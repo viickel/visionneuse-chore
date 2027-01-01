@@ -1,9 +1,9 @@
 // Service worker : l'application fonctionne hors connexion une fois ouverte une première fois.
-const VERSION = "v1.0.3";  // à changer à chaque mise à jour
+const VERSION = "v1.1.0";  // à changer à chaque mise à jour
 const CACHE = "visionneuse-chore-" + VERSION;
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
-  "js/app.js", "js/chore.js", "js/zip.js", "js/store.js",
+  "js/app.js", "js/chore.js", "js/zip.js", "js/store.js", "js/markdown.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   "exemple/Demonstration.chore",
 ];

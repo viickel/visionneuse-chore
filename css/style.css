@@ -183,3 +183,23 @@ a.btn { color: var(--text); }
 }
 .btn.danger { color: #c0392b; border-color: #e3a29a; }
 :root[data-theme="dark"] .btn.danger { color: #ff8a7a; border-color: #7a3b33; }
+
+/* Texte « Information » en Markdown */
+.md { margin-top: .2rem; }
+.md p { margin: .35rem 0; }
+.md h3, .md h4, .md h5, .md h6 { margin: .8rem 0 .3rem; color: var(--text); text-transform: none; letter-spacing: 0; }
+.md h3 { font-size: 1.2rem; } .md h4 { font-size: 1.08rem; } .md h5, .md h6 { font-size: 1rem; }
+.md ul, .md ol { margin: .3rem 0; padding-left: 1.4rem; }
+.md li { margin: .15rem 0; }
+.md li.task { list-style: none; margin-left: -1.2rem; }
+.md .box { display: inline-block; width: .95em; height: .95em; border: 2px solid var(--muted); border-radius: 3px; margin-right: .45rem; vertical-align: -.1em; }
+.md .box.done { background: var(--accent); border-color: var(--accent); }
+.md blockquote { margin: .5rem 0; padding: .2rem .8rem; border-left: 4px solid var(--line); color: var(--muted); font-style: italic; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: .8rem 0; }
+.md code { background: var(--soft); padding: 0 .25rem; border-radius: 4px; font-size: .9em; }
+.md pre { background: var(--soft); padding: .6rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; }
+.md a { color: var(--accent); }
+.md-table { overflow-x: auto; margin: .5rem 0; }
+.md table { border-collapse: collapse; font-size: .92rem; }
+.md th, .md td { border: 1px solid var(--line); padding: .3rem .55rem; text-align: left; vertical-align: top; }
+.md th { background: var(--soft); }

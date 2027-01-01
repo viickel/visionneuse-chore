@@ -101,6 +101,20 @@ const check = (l, c) => { console.log((c ? 'OK    ' : 'ECHEC ') + l); if (!c) fa
   await fc3.setFiles(S + '/xss.chore');
   await page.waitForSelector('text=Phrases d\'armes');
   check('texte affiché tel quel (pas de code exécuté)', await page.locator('img[src=x]').count() === 0 && await page.isVisible('h2:has-text("<img")'));
+  // Markdown de l'information
+  await page.goto('http://localhost:8765/#accueil');
+  await page.click('text=Essayer avec un exemple'); await page.waitForSelector('.md');
+  check('markdown : titre, gras, tableau, cases, citation', await page.locator('.md h4').count() >= 1 && await page.locator('.md strong').count() >= 1 && await page.locator('.md table').count() === 1 && await page.locator('.md .box.done').count() === 1 && await page.locator('.md blockquote').count() === 1);
+  await page.screenshot({ path: OUT + '/10_markdown.png', fullPage: true });
+  const evil = fs.readFileSync(S + '/Demonstration.chore', 'utf8').replace(/<Intrigue>[\s\S]*?<\/Intrigue>/, '<Intrigue>**&lt;img src=x onerror=alert(1)&gt;** [piège](javascript:alert(1)) [ok](https://example.org)</Intrigue>');
+  fs.writeFileSync(S + '/evil.chore', evil);
+  const [fc4] = await Promise.all([page.waitForEvent('filechooser'), page.click('text=Ouvrir un autre fichier')]).catch(() => [null]);
+  await page.goto('http://localhost:8765/#accueil');
+  const [fc5] = await Promise.all([page.waitForEvent('filechooser'), page.click('text=Ouvrir un fichier')]);
+  await fc5.setFiles(S + '/evil.chore'); await page.waitForSelector('.md');
+  check('markdown sûr : pas de balise ni de lien javascript', await page.locator('.md img').count() === 0 && await page.locator('.md a[href^="javascript"]').count() === 0 && await page.locator('.md a[href="https://example.org"]').count() === 1 && (await page.innerText('.md')).includes('<img'));
+  const blue = await page.locator('.badge', { hasText: 'ID 1' }).first().evaluate(e => getComputedStyle(e).backgroundColor);
+  check('nouveau bleu ' + blue, blue === 'rgb(31, 79, 163)');
   // Retirer / tout effacer
   page.on('dialog', d => d.accept());
   await page.goto('http://localhost:8765/#accueil');

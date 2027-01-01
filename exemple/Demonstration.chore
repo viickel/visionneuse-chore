@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ProjetChoregraphique>
   <Titre>Démonstration</Titre>
-  <Intrigue>Deux gardiens protègent un artefact. Une intruse tente de s'en emparer ; le combat tourne quand l'un des gardiens change de camp.</Intrigue>
+  <Intrigue>## L'histoire
+Deux gardiens protègent un **artefact ancien**. Une intruse tente de s'en emparer ;
+le combat tourne quand l'un des gardiens *change de camp*.
+
+### Musiques
+| Passage | Titre | Durée |
+| --- | --- | --- |
+| Entrée | Thème d'ouverture | 0:45 |
+| Combat | Tempête | 1:30 |
+
+### À préparer
+- [x] Costumes
+- [ ] Accessoire : coffret
+
+&gt; Le salut final se fait face au jury.</Intrigue>
   <Duree>02m:30s</Duree>
   <DureeOposition>01m:45s</DureeOposition>
   <NomDuClub>Club Exemple</NomDuClub>

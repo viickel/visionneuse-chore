@@ -1,7 +1,9 @@
 // Lecture d'un fichier .chore (XML de l'Éditeur Chorégraphique ASL-FFE, V1 / V2 / V3).
 "use strict";
 
-const PALETTE = ["#2E86C1", "#1E8449", "#CB4335", "#B7950B", "#7D3C98", "#CA6F1E", "#117A65", "#616A6B"];
+const PALETTE = ["#1F4FA3", "#1E8449", "#CB4335", "#B7950B", "#7D3C98", "#CA6F1E", "#0095B8", "#616A6B"];
+// Anciennes teintes prédéfinies de l'éditeur (projets enregistrés avant leur changement)
+const LEGACY = { "#2E86C1": "#1F4FA3", "#117A65": "#0095B8" };
 
 const child = (node, tag) => {
   if (!node) return null;
@@ -54,7 +56,8 @@ export function parseChore(xmlText) {
   // Couleurs : comme l'éditeur (couleur choisie, sinon palette selon l'ordre des ID)
   const ids = projet.combattants.map(c => c.id).sort((a, b) => a - b);
   for (const c of projet.combattants) {
-    c.color = /^#[0-9a-fA-F]{6}$/.test(c.couleur) ? c.couleur.toUpperCase() : PALETTE[ids.indexOf(c.id) % PALETTE.length];
+    const custom = /^#[0-9a-fA-F]{6}$/.test(c.couleur) ? c.couleur.toUpperCase() : null;
+    c.color = custom ? (LEGACY[custom] || custom) : PALETTE[ids.indexOf(c.id) % PALETTE.length];
   }
   return projet;
 }
